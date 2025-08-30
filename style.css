@@ -1,0 +1,47 @@
+/* ===== Reset ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; line-height: 1.6; background: var(--bg); color: var(--fg); transition: background .3s, color .3s; }
+:root[data-theme="light"] { --bg:#fff; --fg:#222; --card:#f8f8f8; --accent:#2b9348; --muted:#555; }
+:root[data-theme="dark"] { --bg:#111; --fg:#eee; --card:#222; --accent:#55d88d; --muted:#aaa; }
+
+/* ===== Layout ===== */
+.container { max-width:1200px; margin:auto; padding:1rem; }
+.section { margin:3rem 0; }
+.grid { display:grid; gap:1rem; }
+.cols-2 { grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+.cols-3 { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+
+/* ===== Header ===== */
+header { background:var(--card); position:sticky; top:0; z-index:10; }
+nav { display:flex; justify-content:space-between; align-items:center; }
+nav .brand { display:flex; align-items:center; gap:.5rem; }
+nav a { margin-left:1rem; color:var(--fg); text-decoration:none; }
+
+/* ===== Cards ===== */
+.card { background:var(--card); padding:1rem; border-radius:.75rem; box-shadow:0 2px 6px rgba(0,0,0,.15); }
+
+/* ===== Buttons ===== */
+.btn { padding:.5rem 1rem; border:none; border-radius:.5rem; background:var(--accent); color:#fff; cursor:pointer; }
+.btn.ghost { background:transparent; border:1px solid var(--accent); color:var(--accent); }
+.chip { background:var(--card); padding:.25rem .75rem; border-radius:1rem; font-size:.9rem; }
+.tag { background:var(--accent); color:#fff; padding:.25rem .5rem; border-radius:.5rem; font-size:.8rem; }
+
+/* ===== KPIs ===== */
+.kpis { display:flex; gap:1rem; margin:1rem 0; }
+.kpi .num { font-size:1.5rem; font-weight:bold; }
+
+/* ===== Bars ===== */
+.bar { background:#ddd; border-radius:.5rem; height:.5rem; }
+.bar i { display:block; height:100%; background:var(--accent); border-radius:.5rem; }
+
+/* ===== Timeline ===== */
+.timeline { list-style:none; border-left:2px solid var(--accent); margin:1rem; padding-left:1rem; }
+.timeline li { margin:1rem 0; }
+
+/* ===== Forms ===== */
+.field { display:flex; flex-direction:column; margin-bottom:.5rem; }
+input,textarea,select { padding:.5rem; border-radius:.5rem; border:1px solid #ccc; background:var(--bg); color:var(--fg); }
+
+/* ===== Modal ===== */
+dialog { border:none; border-radius:.75rem; max-width:600px; width:90%; }
+.modal-head { display:flex; justify-content:space-between; align-items:center; background:var(--card); padding:.5rem 1rem; }

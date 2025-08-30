@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sustainability & Green Initiatives — Digital Portfolio</title>
+  <meta name="description" content="A clean, modern single-page digital portfolio focused on sustainability and green initiatives. Includes project showcase, impact metrics, carbon calculator, pledge tracker, and printable view." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Primary">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🌿</div>
+        <h1>Sustainability & Green Initiatives</h1>
+      </div>
+      <div class="navlinks" role="navigation">
+        <a href="#about">About</a>
+        <a href="#impact">Impact</a>
+        <a href="#projects">Projects</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#resources">Resources</a>
+        <button id="themeToggle" class="btn secondary" aria-pressed="false" title="Toggle dark/light">Toggle Theme</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero section" id="about">
+      <div>
+        <span class="chip"><span>♻️</span> Sustainable Actions, Real Impact</span>
+        <h2>Hi, I’m <span contenteditable="true">PRIYA G</span> — I design & lead initiatives for a greener future.</h2>
+        <p class="muted">This portfolio showcases my environmental goals, projects, and measurable outcomes across waste reduction, energy efficiency, and community stewardship.</p>
+        <div class="kpis" id="kpis">
+          <div class="kpi"><div class="muted">Waste Diverted</div><div class="num" data-target="1250">0</div><div class="muted">kg</div></div>
+          <div class="kpi"><div class="muted">Energy Saved</div><div class="num" data-target="18">0</div><div class="muted">MWh/year</div></div>
+          <div class="kpi"><div class="muted">Trees Planted</div><div class="num" data-target="220">0</div><div class="muted">since 2023</div></div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="printBtn">Print Portfolio</button>
+          <button class="btn ghost share" id="shareBtn">Share</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Mission & Focus Areas</h3>
+        <p>My mission is to build low-carbon systems and resilient communities by aligning projects with <strong>UN SDGs</strong> 7, 11, 12, and 13.</p>
+        <div class="grid cols-2">
+          <div><div class="muted">SDG 7</div><div class="bar"><i style="width:72%"></i></div></div>
+          <div><div class="muted">SDG 11</div><div class="bar"><i style="width:65%"></i></div></div>
+          <div><div class="muted">SDG 12</div><div class="bar"><i style="width:80%"></i></div></div>
+          <div><div class="muted">SDG 13</div><div class="bar"><i style="width:58%"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section class="section" id="impact">
+      <div class="grid cols-3">
+        <article class="card">
+          <h3>Impact Highlights</h3>
+          <ul>
+            <li>Zero-waste events with reusable kits.</li>
+            <li>Optimized HVAC saves 18 MWh annually.</li>
+            <li>Planted 220+ trees since 2023.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Energy</span>
+            <span class="tag">Waste</span>
+            <span class="tag">Water</span>
+            <span class="tag">Biodiversity</span>
+            <span class="tag">Community</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Monthly Emissions Trend</h3>
+          <canvas id="trend" width="420" height="210"></canvas>
+        </article>
+
+        <article class="card">
+          <h3>Pledge Tracker</h3>
+          <div class="grid">
+            <label><input type="checkbox" class="pledge" value="carry_bottle"> Reusable bottle</label>
+            <label><input type="checkbox" class="pledge" value="plant_tree"> Plant a tree</label>
+            <label><input type="checkbox" class="pledge" value="bike_commute"> Bike commute</label>
+            <label><input type="checkbox" class="pledge" value="no_single_use"> No single-use</label>
+          </div>
+          <span class="chip" id="pledgeCount">0 pledges</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="actions">
+        <h3>Flagship Projects</h3>
+        <div>
+          <input id="projectSearch" type="search" placeholder="Search..." />
+          <select id="filter">
+            <option value="all">All</option>
+            <option>Energy</option>
+            <option>Waste</option>
+            <option>Water</option>
+            <option>Biodiversity</option>
+            <option>Community</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid cols-3" id="projectGrid"></div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="section" id="calculator">
+      <div class="card">
+        <h3>Carbon Calculator (Monthly)</h3>
+        <div class="calc-grid">
+          <div class="field"><label>Electricity (kWh)</label><input id="electricity" type="number" value="120"></div>
+          <div class="field"><label>LPG (kg)</label><input id="lpg" type="number" value="6"></div>
+          <div class="field"><label>Vehicle km</label><input id="vehicleKm" type="number" value="180"></div>
+          <div class="field"><label>Waste (kg)</label><input id="wasteKg" type="number" value="12"></div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="calcBtn">Calculate</button>
+          <button class="btn ghost" id="resetCalc">Reset</button>
+          <span class="chip" id="calcResult">CO₂e: –</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section class="section" id="resources">
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="#">Campus energy audit</a></li>
+            <li><a href="#">Zero-waste guide</a></li>
+            <li><a href="#">Biodiversity survey</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Contact</h3>
+          <div class="grid">
+            <input id="name" placeholder="Name">
+            <input id="email" type="email" placeholder="Email">
+            <textarea id="message" rows="4" placeholder="Message"></textarea>
+          </div>
+          <div class="actions">
+            <button class="btn" id="sendBtn">Send</button>
+            <span class="chip" id="sendStatus">Draft</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section">
+      <div class="card">
+        <h3>Milestones</h3>
+        <ol class="timeline">
+          <li><b>2023</b> — Waste segregation pilot</li>
+          <li><b>2024</b> — 25 kW solar commissioned</li>
+          <li><b>2025</b> — Compost hub + tree GIS</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Your Name • Built with HTML, CSS & JS • <button class="btn ghost" id="exportJSON">Export Data</button></p>
+    </div>
+  </footer>
+
+  <dialog id="projectModal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Project</h3>
+      <button class="btn ghost" onclick="document.getElementById('projectModal').close()">Close</button>
+    </div>
+    <div id="modalBody">Summary...</div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
